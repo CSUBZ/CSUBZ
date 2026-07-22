@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VTU Service Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>VTU Service Portal</h1>
+
+    <!-- Balance Check -->
+    <div class="card">
+      <h2>Account Balance</h2>
+      <div class="balance-badge" id="balanceDisplay">Loading...</div>
+      <button class="small-btn" onclick="fetchBalance()">Refresh Balance</button>
+    </div>
+
+    <!-- Purchase Services -->
+    <div class="card">
+      <h2>Buy Airtime / Data / Electricity</h2>
+      <form id="purchaseForm">
+        <label for="serviceID">Select Service</label>
+        <select id="serviceID" onchange="handleServiceChange()">
+          <option value="mtn_sme">MTN SME Data</option>
+          <option value="mtn">MTN Airtime</option>
+          <option value="kaduna_electric">Kaduna Electricity</option>
+        </select>
+
+        <div id="planContainer">
+          <label for="plan">Select Plan</label>
+          <select id="plan"></select>
+        </div>
+
+        <div id="amountContainer" style="display:none;">
+          <label for="amount">Amount (NGN)</label>
+          <input type="number" id="amount" placeholder="e.g. 100" />
+        </div>
+
+        <label for="phone">Phone / Meter Number</label>
+        <input type="text" id="phone" placeholder="07042950781" required />
+
+        <button type="submit">Process Payment</button>
+      </form>
+    </div>
+
+    <!-- PIN Generation -->
+    <div class="card">
+      <h2>Generate Recharge PIN</h2>
+      <form id="pinForm">
+        <label for="pinNetwork">Network</label>
+        <select id="pinNetwork">
+          <option value="airtel">Airtel</option>
+          <option value="mtn">MTN</option>
+          <option value="glo">Glo</option>
+        </select>
+
+        <label for="pinValue">Denomination (NGN)</label>
+        <input type="number" id="pinValue" value="500" required />
+
+        <label for="pinQuantity">Quantity</label>
+        <input type="number" id="pinQuantity" value="1" min="1" required />
+
+        <button type="submit">Generate PIN</button>
+      </form>
+    </div>
+
+    <!-- Output Logs -->
+    <div class="card">
+      <h2>API Response Log</h2>
+      <div class="response-box" id="responseLog">Ready...</div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
